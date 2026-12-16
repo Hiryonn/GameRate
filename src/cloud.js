@@ -40,6 +40,19 @@ async function call(acc, method, query, body, extra) {
   return { ok: true, data };
 }
 
+// Supabase coupe chaque réponse à 1 000 lignes : les longues listes se lisent page par page
+const PAGE = 1000;
+async function readAll(acc, query) {
+  const data = [];
+  for (;;) {
+    const r = await call(acc, 'GET', `${query}&limit=${PAGE}&offset=${data.length}`);
+    if (!r.ok) return r;
+    const page = r.data || [];
+    data.push(...page);
+    if (page.length < PAGE) return { ok: true, data };
+  }
+}
+
 // Ce qui part en ligne : jamais les notes personnelles (texte), seulement statut, note, heures et plateforme
 function toRow(e) {
   const m = e.media || {};
@@ -95,7 +108,7 @@ async function remove(acc, gameId) {
 
 async function pull(acc) {
   if (!usable(acc)) return NO_ACCOUNT;
-  const r = await call(acc, 'GET', `${TABLE}?select=*&user_id=eq.${encodeURIComponent(acc.user.id)}&limit=5000`);
+  const r = await readAll(acc, `${TABLE}?select=*&user_id=eq.${encodeURIComponent(acc.user.id)}&order=game_id`);
   return r.ok ? { ok: true, rows: (r.data || []).map(fromRow) } : r;
 }
 
@@ -120,7 +133,7 @@ async function friends(acc, gameId) {
  * user_id visibles sont donc forcément des amis qui utilisent GameRate. */
 async function friendsList(acc) {
   if (!usable(acc)) return NO_ACCOUNT;
-  const r = await call(acc, 'GET', `${TABLE}?select=user_id,status&user_id=neq.${encodeURIComponent(acc.user.id)}&limit=20000`);
+  const r = await readAll(acc, `${TABLE}?select=user_id,status&user_id=neq.${encodeURIComponent(acc.user.id)}&order=user_id,game_id`);
   if (!r.ok) return r;
   const by = new Map();
   for (const x of r.data || []) {
@@ -146,7 +159,7 @@ async function friendEntries(acc, userId) {
   if (!usable(acc)) return NO_ACCOUNT;
   const id = encodeURIComponent(String(userId || ''));
   const [r, p] = await Promise.all([
-    call(acc, 'GET', `${TABLE}?select=*&user_id=eq.${id}&limit=5000`),
+    readAll(acc, `${TABLE}?select=*&user_id=eq.${id}&order=game_id`),
     call(acc, 'GET', `profiles?select=id,username,display_name,avatar_url&id=eq.${id}`),
   ]);
   if (!r.ok) return r;

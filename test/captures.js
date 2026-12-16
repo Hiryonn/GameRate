@@ -66,7 +66,7 @@ app.whenReady().then(async () => {
       await js(`document.querySelector('.tab[data-tab="media"]').click()`);
       await shot('4-images-' + n);
     }
-    await js(`(async () => { for (const m of [...mediaCache.values()].slice(0, 14)) await saveEntry(m.id, { status: ['PLAYING', 'COMPLETED', 'MASTERED', 'PLANNING'][m.id % 4], score: 50 + m.id % 10 * 5, hours: m.id % 60 }, true); })()`);
+    await js(`(async () => { const l = (await api.browse({ sort: 'popular' }, 1)).data.items; remember(l); let i = 0; for (const m of l.slice(0, 22)) { const s = ['PLAYING', 'COMPLETED', 'COMPLETED', 'MASTERED', 'COMPLETED', 'PLANNING', 'COMPLETED'][i % 7]; await saveEntry(m.id, { status: s, score: s === 'PLANNING' ? 0 : 55 + (i * 35) % 50, hours: s === 'PLANNING' ? 0 : 8 + (i * 17) % 70, platform: (['PC', 'Switch', 'PS5', 'PS4', 'NES'].find(p => platAbbrs(m).includes(p)) || platAbbrs(m)[0] || ''), favourite: i % 4 === 1 }, true); i++; } })()`);
     for (const v of ['list', 'profile', 'settings', 'home']) { await js(`go('${v}')`); await shot('5-' + v); }
   } catch (e) { console.log('ERREUR', e.stack); }
   app.exit(0);

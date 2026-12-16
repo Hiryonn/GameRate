@@ -1,0 +1,30 @@
+{
+  "id": "gamerate",
+  "kind": "software",
+  "name": "GameRate",
+  "tagline": "Note tes jeux vidéo, range-les dans tes listes et découvre tes stats",
+  "description": "Le carnet de jeux vidéo d'Ednid Factory, dans le même esprit qu'AniRate.\n\n• Note chaque jeu (sur 10, sur 100 ou en étoiles) et compte tes heures\n• Statuts : en cours, terminé, fini à 100 %, à jouer, en pause, abandonné, plus tes favoris et tes propres listes\n• Fiches en français : résumé, plateformes, studio, images et autres jeux de la série\n• Découvrir et Parcourir : sorties récentes, jeux attendus, recherche par genre, plateforme, année et mode\n• Profil : heures de jeu, note moyenne, genres préférés, studios, répartition de tes notes\n• Notes moyennes : uniquement les joueurs de GameRate\n• Avec ton compte Ednid, ta liste te suit d'un PC à l'autre et tes amis voient tes notes",
+  "color": "#33b6ff",
+  "executable": "GameRate.exe",
+  "changelog": "Première version disponible dans Ednid Factory : note tes jeux vidéo, range-les dans tes listes et découvre tes stats.",
+  "screenshots": [
+    {
+      "src": "https://raw.githubusercontent.com/Hiryonn/ednid-factory/main/media/boutique/gamerate-1.png",
+      "caption": "Découvrir : tes jeux en cours et les sorties récentes"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Hiryonn/ednid-factory/main/media/boutique/gamerate-2.png",
+      "caption": "Fiche d'un jeu : ta note, tes heures et les images"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Hiryonn/ednid-factory/main/media/boutique/gamerate-3.png",
+      "caption": "Ton profil : stats, genres préférés et favoris"
+    }
+  ],
+  "requirements": {
+    "os": "Windows 10 ou 11 (64 bits)",
+    "ram": "4 Go",
+    "storage": "350 Mo",
+    "network": "Connexion Internet (fiches de jeux)"
+  }
+}

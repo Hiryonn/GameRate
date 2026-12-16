@@ -105,6 +105,29 @@ test('chiffres GameRate seulement', () => {
   assert.strictEqual(empty.averageScore, null);
 });
 
+test('liste en ligne de plus de 1 000 jeux : tout est lu', async () => {
+  // faux serveur : comme Supabase, jamais plus de 1 000 lignes par réponse, et chacun ne voit que ce qu'il demande
+  const table = [];
+  for (let i = 1; i <= 2300; i++) table.push({ user_id: 'moi', game_id: i, status: 'COMPLETED', score: 80, hours: '3.5', updated_at: new Date(NOW).toISOString() });
+  for (let i = 1; i <= 1200; i++) table.push({ user_id: 'ami', game_id: i, status: i % 2 ? 'MASTERED' : 'PLAYING', score: 0, hours: '0', updated_at: new Date(NOW).toISOString() });
+  cloud.setFetch(async url => {
+    const u = new URL(url), p = u.searchParams;
+    let rows = u.pathname.endsWith('/profiles') ? [{ id: 'ami', username: 'ami', display_name: 'Ami' }] : table;
+    const who = p.get('user_id');
+    if (who) { const [op, id] = who.split('.'); rows = rows.filter(r => (op === 'eq' ? r.user_id === id : r.user_id !== id)); }
+    const from = +(p.get('offset') || 0);
+    rows = rows.slice(from, from + Math.min(1000, +(p.get('limit') || 1000)));
+    return { ok: true, status: 200, text: async () => JSON.stringify(rows) };
+  });
+  const acc = { signedIn: true, user: { id: 'moi' }, supabase: { url: 'https://test.invalid', anonKey: 'a', accessToken: 'b' } };
+  const mine = await cloud.pull(acc);
+  assert.strictEqual(mine.rows.length, 2300);
+  assert.strictEqual(new Set(mine.rows.map(e => e.id)).size, 2300);
+  const f = await cloud.friendsList(acc);
+  assert.deepStrictEqual(f.rows.map(x => [x.name, x.total, x.completed, x.playing]), [['Ami', 1200, 600, 600]]);
+  assert.strictEqual((await cloud.friendEntries(acc, 'ami')).rows.length, 1200);
+});
+
 /* ------------------------------ Wikipédia / Wikidata ------------------------------ */
 test('recherche : jeux vidéo seulement, avec les filtres', () => {
   assert.strictEqual(wiki.searchText({ q: 'zelda "botw"', platform: 19610114 }), 'zelda botw haswbstatement:P31=Q7889 haswbstatement:P400=Q19610114');

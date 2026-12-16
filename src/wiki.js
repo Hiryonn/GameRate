@@ -87,13 +87,26 @@ const PLATFORM_ABBR = {
 
 // Genres que Wikidata ne nomme qu'en anglais
 const GENRES_FR = {
-  333967: 'survival horror', 7888616: 'jeu de société vidéo', 107542373: 'space opera', 130270628: 'combat en 3D', 111184276: 'dark fantasy', 105702790: 'jeu de Noël',
+  333967: 'survival horror', 7888616: 'party game', 107542373: 'space opera', 130270628: 'combat en 3D', 111184276: 'dark fantasy', 105702790: 'jeu de Noël',
   124365333: 'mecha', 2127647: 'tir sur rails', 3739535: 'jeu artistique', 133884291: 'néo-noir', 129695809: 'tir contre des hordes', 123198231: 'apocalypse zombie',
   113940368: 'horreur psychologique', 105702814: "jeu d'Halloween", 113259250: 'vampires', 113259205: 'zombies', 113939436: 'parodie', 10308060: 'puzzle à pièces qui tombent',
   54314590: 'voyage dans le temps', 116680021: 'conduite', 129722891: 'horreur et science-fiction', 139304815: 'horreur et science-fiction', 8018891: 'aventure romantique',
   114444607: 'humour noir', 1823737: 'jeu textuel', 113940312: 'gothique', 133892278: 'policier', 133287150: 'style rétro', 116280691: 'super-héros',
   122766396: 'réalité augmentée', 117474613: 'apprivoisement de monstres', 102259548: 'steampunk', 14411698: 'romance', 114444802: 'fantasy urbaine', 123198217: 'apocalyptique',
   104861501: 'jeu de dactylographie', 63645039: 'arts martiaux mixtes',
+  5252671: 'jeu à deux', 113645065: 'action spectaculaire', 136849242: 'plates-formes isométrique', 131317489: 'course de mascottes', 104819482: 'plates-formes et collecte',
+  98559103: 'multijoueur contre des bots', 110639931: 'combat sur plates-formes', 108882014: 'tir et butin', 96195505: 'plates-formes cinématique', 130270654: 'combat en arène',
+  130287890: 'jeu de maladresse', 56324412: 'tir en arène', 142245680: 'conduite à missions', 845159: "boys' love", 71471444: 'pom-pom girls', 107494132: 'coopération locale',
+  124694932: 'vie à la ferme', 115770254: 'multijoueur asymétrique', 61008929: 'multijoueur en réseau local', 136222627: 'tir nerveux', 48758400: 'navires personnifiés',
+  108380937: 'gestion du trafic', 126598654: 'mini-jeux', 135314770: 'action et chasse', 124539804: 'alchimie', 5110393: 'jeu chrétien', 130728111: 'existentialiste',
+  120373196: 'tactique', 133248557: 'rétrofuturiste', 60982656: 'course automatique', 71472303: 'sport imaginaire', 114444644: 'hard science-fiction', 118444867: 'horreur à mascotte',
+  133892347: 'surréaliste', 116236799: 'espace', 109594644: 'réalité virtuelle sociale', 125610721: 'joueurs contre joueurs et environnement', 63914927: 'course à cascades',
+  29621749: 'drame familial', 132151524: 'enquête criminelle', 17042400: 'dernier survivant', 115105241: "tir à l'ancienne", 134929728: 'éducatif (mathématiques)',
+  116811570: 'plates-formes en 2,5D', 71477837: 'course de jet-ski', 59536813: 'horreur surnaturelle', 133892179: 'thriller psychologique', 63645033: 'sumo',
+  114444816: 'fantasy médiévale', 122229711: 'romance lesbienne', 109529923: 'espionnage', 111515095: 'plates-formes verticale', 126416399: 'horreur inversée', 124973056: 'jeu apaisant',
+  136410202: "gestion d'inventaire", 133892226: 'film noir', 116236809: 'plates-formes et rythme', 7674123: 'wargame tactique', 7835145: 'puzzle de transport',
+  116703284: 'simulation de commerce', 11322147: "arcade à cartes", 130287894: 'simulation de métier', 117428071: 'simulation militaire', 113940304: 'horreur corporelle',
+  135159048: 'jeu qui parle de jeux', 124986412: 'jeu social massivement multijoueur', 4096094: 'MMORPG sur navigateur', 63106609: 'tir à la Cabal',
 };
 
 /* --------------------------------- Fiches légères --------------------------------- */
