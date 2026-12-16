@@ -353,8 +353,9 @@ tr.click { cursor: pointer; } tr.click:hover td { color: var(--accent); }
 .notice { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px; line-height: 1.5; }
 .card-img, .poster, .fav { position: relative; overflow: hidden; isolation: isolate; }
 .card-img::before, .poster::before, .fav::before, .card-img::after, .poster::after, .fav::after { content: ''; position: absolute; inset: 0; z-index: -1; background-image: inherit; background-position: center; background-repeat: no-repeat; }
-.card-img::before, .poster::before, .fav::before { inset: -12px; background-size: cover; filter: blur(14px) brightness(.6); }
+.card-img::before, .poster::before, .fav::before { inset: -12px; background-size: cover; filter: blur(22px) brightness(.5); }
 .card-img::after, .poster::after, .fav::after { background-size: contain; }
+.cont .plus { width: auto; padding: 0 10px; font-size: 15px; white-space: nowrap; }
 .no-cover { position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; text-align: center; font-weight: 700; color: var(--muted); background: linear-gradient(160deg, var(--panel2), var(--panel3)); }
 .hours-input { display: flex; align-items: center; gap: 6px; }
 .hours-input .input { width: 90px; }
