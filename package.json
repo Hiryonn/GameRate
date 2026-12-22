@@ -19,10 +19,28 @@
   "build": {
     "appId": "com.ednidfactory.gamerate",
     "productName": "GameRate",
-    "directories": { "buildResources": "build", "output": "dist" },
-    "files": ["main.js", "preload.js", "src/**", "renderer/**", "ressources/**", "assets/icon.png"],
-    "win": { "target": ["nsis", "portable"], "icon": "build/icon.ico" },
-    "portable": { "artifactName": "GameRate-Portable.exe" },
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**",
+      "ressources/**",
+      "assets/icon.png"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "GameRate-Portable.exe"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
@@ -30,7 +48,14 @@
       "uninstallerIcon": "build/icon.ico",
       "shortcutName": "GameRate"
     },
-    "mac": { "target": "dmg", "icon": "build/icon.png" },
-    "linux": { "target": "AppImage", "icon": "build/icon.png" }
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "category": "public.app-category.entertainment"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png"
+    }
   }
 }
