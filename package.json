@@ -1,7 +1,7 @@
 {
   "name": "gamerate",
   "productName": "GameRate",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Note tes jeux vidéo, range-les dans tes listes (en cours, terminés, à jouer, abandonnés) et découvre tes stats.",
   "main": "main.js",
   "author": "Ednid Factory",
